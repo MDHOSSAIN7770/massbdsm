@@ -1,0 +1,532 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // HOW TO DEPLOY (Firebase Spark / Free Plan)
+    // =========================================================================
+    // 1. Open Firebase Console -> https://console.firebase.google.com/
+    // 2. Select your project -> Build -> Firestore Database -> Rules tab.
+    // 3. Replace the entire editor content with this file.
+    // 4. Click "Publish".
+    //
+    // Alternatively, with Firebase CLI:
+    //   firebase deploy --only firestore:rules
+    //
+    // =========================================================================
+    // HOW TO GRANT ADMIN ACCESS (Free Spark Plan Compatible)
+    // =========================================================================
+    // These rules support TWO trusted admin sources (zero extra cost):
+    //
+    // Option A — Firestore `admins` collection (easiest on Spark plan, no server):
+    //   1. Create the admin user in Authentication -> Users and copy their UID.
+    //   2. Go to Firestore Database -> Start collection -> Collection ID: `admins`.
+    //   3. Set Document ID to that exact user UID.
+    //   4. Add a field: `active` (boolean) = `true` (and optional `email`, `note`).
+    //   Note: Because `admins` writes are denied to all clients, only the
+    //   Firebase Console or Admin SDK can add/remove admins.
+    //
+    // Option B — Firebase Auth Custom Claim (0 Firestore reads per request):
+    //   Use the Firebase Admin SDK (local Node.js script with a service account):
+    //     admin.auth().setCustomUserClaims('<UID>', { admin: true });
+    //   The user must sign out and sign back in to refresh their ID token.
+    //
+    // Free-Tier Note: `isAdmin()` checks the custom claim FIRST (0 reads) and
+    // only calls `exists()` on `/admins/{uid}` if the claim is absent (1 read).
+    // =========================================================================
+
+    // =========================================================================
+    // Assumed Data Model
+    // =========================================================================
+    //
+    // Collection: admins
+    // Document ID: {adminUid} (Firebase Auth UID)
+    // Access: User can `get` only their own doc (for UI checks). No list/write.
+    //
+    // Collection: services
+    // Document ID: {serviceId}
+    // Fields:
+    //   - name: string (required, 1..150 chars)
+    //   - price: number (required, > 0 and <= 10000000)
+    //   - serviceId / id: string (optional, 1..64 chars)
+    //   - category: string (optional, 1..80 chars)
+    //   - platform: string (optional, 1..60 chars)
+    //   - description: string (optional, 0..2000 chars)
+    //   - min: number (optional, >= 0 and <= 10000000)
+    //   - max: number (optional, >= 0 and <= 100000000)
+    //   - rate: number (optional, >= 0 and <= 10000000)
+    //   - unit: string (optional, 1..40 chars)
+    //   - currency: string (optional, 1..10 chars)
+    //   - active / featured / refill: bool (optional)
+    //   - badge / guarantee / deliveryTime: string (optional, 0..100 chars)
+    //   - imageUrl: string (optional, valid http/https URL, <= 500 chars)
+    //   - sortOrder: number (optional, >= 0 and <= 100000)
+    //   - createdAt: timestamp (optional, immutable on update)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: orders
+    // Document ID: {orderDocId}
+    // Fields:
+    //   - orderId: string (required, 1..64 chars, immutable)
+    //   - customerName: string (required, 1..120 chars)
+    //   - phone: string (required, 7..25 chars)
+    //   - items: list (required, 1..50 items)
+    //   - total: number (required, > 0 and <= 10000000)
+    //   - paymentMethod: string (required, allowed enum)
+    //   - trxId: string (required, 3..64 chars)
+    //   - status: string (required, must be 'pending' on create; valid enum on update)
+    //   - createdAt: timestamp (required, recent on create, immutable on update)
+    //   - userId: string | null (optional, must match request.auth.uid if auth; immutable)
+    //   - email: string (optional, valid email if non-empty, <= 120 chars)
+    //   - link / targetUrl: string (optional, <= 500 chars)
+    //   - notes / note: string (optional, <= 500 chars)
+    //   - currency: string (optional, <= 10 chars)
+    //   - paymentNumber: string (optional, <= 30 chars)
+    //   - adminNote: string (optional, admin-only on update, <= 500 chars)
+    //   - updatedAt: timestamp (optional, admin-only on update)
+    //
+    // Collection: messages
+    // Document ID: {messageId}
+    // Fields:
+    //   - name: string (required, 1..100 chars, immutable)
+    //   - phone: string (required, 7..25 chars, immutable)
+    //   - message: string (required, 1..2000 chars, immutable)
+    //   - createdAt: timestamp (required, recent on create, immutable on update)
+    //   - email: string (optional, valid email if non-empty, <= 120 chars)
+    //   - subject: string (optional, <= 150 chars)
+    //   - orderId: string (optional, <= 64 chars)
+    //   - status: string (optional, 'unread'|'new'|'open' on create; enum on update)
+    //   - read: bool (optional, admin-only on update)
+    //   - adminNote: string (optional, admin-only on update, <= 500 chars)
+    //   - updatedAt: timestamp (optional, admin-only on update)
+    //
+    // Collection: refills
+    // Document ID: {refillId}
+    // Fields:
+    //   - orderId: string (required, 1..64 chars, immutable)
+    //   - phone: string (required, 7..25 chars, immutable)
+    //   - reason: string (required, 1..1000 chars, immutable)
+    //   - status: string (required, 'pending' on create; valid enum on update)
+    //   - createdAt: timestamp (required, recent on create, immutable on update)
+    //   - link / targetUrl: string (optional, <= 500 chars)
+    //   - note: string (optional, <= 500 chars)
+    //   - adminNote: string (optional, admin-only on update, <= 500 chars)
+    //   - updatedAt: timestamp (optional, admin-only on update)
+    //
+    // Collection: settings
+    // Document ID: {docId} (e.g., 'store', 'general')
+    // Non-secret storefront fields ONLY (never store API keys or secrets here):
+    //   - siteName: string (optional, 1..100 chars)
+    //   - phone: string (optional, 0..30 chars)
+    //   - whatsapp: string (optional, 0..40 chars)
+    //   - bkash: string (optional, 0..30 chars)
+    //   - nagad: string (optional, 0..30 chars)
+    //   - rocket: string (optional, 0..30 chars)
+    //   - officeAddress: string (optional, 0..300 chars)
+    //   - hours: string (optional, 0..150 chars)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: users
+    // Document ID: {userId} (Firebase Auth UID)
+    // Fields:
+    //   - uid: string (optional, must match {userId}, immutable)
+    //   - name / displayName: string (optional, 0..100 chars)
+    //   - email: string (optional, valid email if non-empty, <= 120 chars)
+    //   - phone: string (optional, 0..25 chars)
+    //   - photoURL: string (optional, valid http/https URL if non-empty, <= 500 chars)
+    //   - role: string (optional, must be 'user' or 'customer' on create, immutable on update)
+    //   - createdAt: timestamp (optional, immutable on update)
+    //   - updatedAt: timestamp (optional)
+    //   (Forbidden on client writes: `admin`, `isAdmin`)
+    //
+    // =========================================================================
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Trusted admin check: custom claim first (0 reads), then /admins/{uid} doc (1 read).
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isStringInRange(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    function isOptionalStringInRange(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptionalNumberInRange(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             (data[field] is number &&
+              data[field] >= minVal &&
+              data[field] <= maxVal);
+    }
+
+    function isOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 120 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isOptionalEmail(data, field) {
+      return !(field in data) ||
+             data[field] == '' ||
+             isValidEmail(data[field]);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+             url.size() <= 500 &&
+             (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isOptionalUrl(data, field) {
+      return !(field in data) ||
+             data[field] == '' ||
+             isValidUrl(data[field]);
+    }
+
+    // Allows serverTimestamp() (== request.time) or a recent client timestamp (last 5 min).
+    function isRecent(time) {
+      return time is timestamp &&
+             time > request.time - duration.value(5, 'm') &&
+             time <= request.time;
+    }
+
+    // Basic phone character/length validation (BD + international formats)
+    function isValidPhone(phone) {
+      return phone is string &&
+             phone.size() >= 7 &&
+             phone.size() <= 25 &&
+             phone.matches("^[0-9+()\\-\\s]+$");
+    }
+
+    // =========================================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // =========================================================================
+
+    function isValidService(data) {
+      let allowed = [
+        'id', 'serviceId', 'name', 'category', 'platform', 'description',
+        'price', 'rate', 'min', 'max', 'unit', 'currency',
+        'active', 'featured', 'refill', 'badge', 'guarantee',
+        'deliveryTime', 'imageUrl', 'sortOrder', 'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             hasRequiredFields(['name', 'price']) &&
+             isStringInRange(data, 'name', 1, 150) &&
+             data.price is number && data.price > 0 && data.price <= 10000000 &&
+             isOptionalStringInRange(data, 'id', 1, 64) &&
+             isOptionalStringInRange(data, 'serviceId', 1, 64) &&
+             isOptionalStringInRange(data, 'category', 1, 80) &&
+             isOptionalStringInRange(data, 'platform', 1, 60) &&
+             isOptionalStringInRange(data, 'description', 0, 2000) &&
+             isOptionalNumberInRange(data, 'rate', 0, 10000000) &&
+             isOptionalNumberInRange(data, 'min', 0, 10000000) &&
+             isOptionalNumberInRange(data, 'max', 0, 100000000) &&
+             isOptionalStringInRange(data, 'unit', 1, 40) &&
+             isOptionalStringInRange(data, 'currency', 1, 10) &&
+             isOptionalBool(data, 'active') &&
+             isOptionalBool(data, 'featured') &&
+             isOptionalBool(data, 'refill') &&
+             isOptionalStringInRange(data, 'badge', 0, 60) &&
+             isOptionalStringInRange(data, 'guarantee', 0, 100) &&
+             isOptionalStringInRange(data, 'deliveryTime', 0, 100) &&
+             isOptionalUrl(data, 'imageUrl') &&
+             isOptionalNumberInRange(data, 'sortOrder', 0, 100000) &&
+             isOptionalTimestamp(data, 'createdAt') &&
+             isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidPaymentMethod(method) {
+      return method is string &&
+             method in [
+               'bkash', 'nagad', 'rocket', 'upay', 'bank', 'card',
+               'bKash', 'Nagad', 'Rocket', 'Upay', 'Bank', 'Card'
+             ];
+    }
+
+    function isValidOrderStatus(status) {
+      return status is string &&
+             status in [
+               'pending', 'processing', 'in-progress', 'completed',
+               'partial', 'cancelled', 'refunded'
+             ];
+    }
+
+    function isValidOrderCore(data) {
+      return hasRequiredFields([
+               'orderId', 'customerName', 'phone', 'items',
+               'total', 'paymentMethod', 'trxId', 'status', 'createdAt'
+             ]) &&
+             isStringInRange(data, 'orderId', 1, 64) &&
+             isStringInRange(data, 'customerName', 1, 120) &&
+             isValidPhone(data.phone) &&
+             data.items is list && data.items.size() >= 1 && data.items.size() <= 50 &&
+             data.total is number && data.total > 0 && data.total <= 10000000 &&
+             isValidPaymentMethod(data.paymentMethod) &&
+             isStringInRange(data, 'trxId', 3, 64) &&
+             data.createdAt is timestamp &&
+             isOptionalEmail(data, 'email') &&
+             isOptionalStringInRange(data, 'link', 0, 500) &&
+             isOptionalStringInRange(data, 'targetUrl', 0, 500) &&
+             isOptionalStringInRange(data, 'notes', 0, 500) &&
+             isOptionalStringInRange(data, 'note', 0, 500) &&
+             isOptionalStringInRange(data, 'currency', 1, 10) &&
+             isOptionalStringInRange(data, 'paymentNumber', 0, 30);
+    }
+
+    function isValidOrderCreate(data) {
+      let allowed = [
+        'orderId', 'customerName', 'phone', 'items', 'total',
+        'paymentMethod', 'trxId', 'status', 'createdAt',
+        'userId', 'email', 'link', 'targetUrl', 'notes', 'note',
+        'currency', 'paymentNumber'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             isValidOrderCore(data) &&
+             data.status == 'pending' &&
+             isRecent(data.createdAt) &&
+             // Prevent ownership hijacking on create
+             (
+               !('userId' in data) ||
+               data.userId == null ||
+               (isAuthenticated() && data.userId == request.auth.uid)
+             );
+    }
+
+    function isValidOrderUpdate(data) {
+      let allowed = [
+        'orderId', 'customerName', 'phone', 'items', 'total',
+        'paymentMethod', 'trxId', 'status', 'createdAt',
+        'userId', 'email', 'link', 'targetUrl', 'notes', 'note',
+        'currency', 'paymentNumber', 'adminNote', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             isValidOrderCore(data) &&
+             isValidOrderStatus(data.status) &&
+             isOptionalStringInRange(data, 'adminNote', 0, 500) &&
+             isOptionalTimestamp(data, 'updatedAt') &&
+             areImmutableFieldsUnchanged(['orderId', 'createdAt', 'userId']);
+    }
+
+    function isValidMessageCreate(data) {
+      let allowed = [
+        'name', 'phone', 'message', 'createdAt',
+        'email', 'subject', 'orderId', 'status'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             hasRequiredFields(['name', 'phone', 'message', 'createdAt']) &&
+             isStringInRange(data, 'name', 1, 100) &&
+             isValidPhone(data.phone) &&
+             isStringInRange(data, 'message', 1, 2000) &&
+             isRecent(data.createdAt) &&
+             isOptionalEmail(data, 'email') &&
+             isOptionalStringInRange(data, 'subject', 0, 150) &&
+             isOptionalStringInRange(data, 'orderId', 0, 64) &&
+             (!('status' in data) || data.status in ['unread', 'new', 'open']);
+    }
+
+    function isValidMessageUpdate(data) {
+      let allowed = [
+        'name', 'phone', 'message', 'createdAt',
+        'email', 'subject', 'orderId', 'status',
+        'read', 'adminNote', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             hasRequiredFields(['name', 'phone', 'message', 'createdAt']) &&
+             isStringInRange(data, 'name', 1, 100) &&
+             isValidPhone(data.phone) &&
+             isStringInRange(data, 'message', 1, 2000) &&
+             data.createdAt is timestamp &&
+             isOptionalEmail(data, 'email') &&
+             isOptionalStringInRange(data, 'subject', 0, 150) &&
+             isOptionalStringInRange(data, 'orderId', 0, 64) &&
+             (!('status' in data) || data.status in ['unread', 'new', 'open', 'read', 'replied', 'closed']) &&
+             isOptionalBool(data, 'read') &&
+             isOptionalStringInRange(data, 'adminNote', 0, 500) &&
+             isOptionalTimestamp(data, 'updatedAt') &&
+             areImmutableFieldsUnchanged(['name', 'phone', 'message', 'createdAt']);
+    }
+
+    function isValidRefillCreate(data) {
+      let allowed = [
+        'orderId', 'phone', 'reason', 'status', 'createdAt',
+        'link', 'targetUrl', 'note'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             hasRequiredFields(['orderId', 'phone', 'reason', 'status', 'createdAt']) &&
+             isStringInRange(data, 'orderId', 1, 64) &&
+             isValidPhone(data.phone) &&
+             isStringInRange(data, 'reason', 1, 1000) &&
+             data.status == 'pending' &&
+             isRecent(data.createdAt) &&
+             isOptionalStringInRange(data, 'link', 0, 500) &&
+             isOptionalStringInRange(data, 'targetUrl', 0, 500) &&
+             isOptionalStringInRange(data, 'note', 0, 500);
+    }
+
+    function isValidRefillUpdate(data) {
+      let allowed = [
+        'orderId', 'phone', 'reason', 'status', 'createdAt',
+        'link', 'targetUrl', 'note', 'adminNote', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             hasRequiredFields(['orderId', 'phone', 'reason', 'status', 'createdAt']) &&
+             isStringInRange(data, 'orderId', 1, 64) &&
+             isValidPhone(data.phone) &&
+             isStringInRange(data, 'reason', 1, 1000) &&
+             data.status in ['pending', 'processing', 'completed', 'rejected', 'cancelled'] &&
+             data.createdAt is timestamp &&
+             isOptionalStringInRange(data, 'link', 0, 500) &&
+             isOptionalStringInRange(data, 'targetUrl', 0, 500) &&
+             isOptionalStringInRange(data, 'note', 0, 500) &&
+             isOptionalStringInRange(data, 'adminNote', 0, 500) &&
+             isOptionalTimestamp(data, 'updatedAt') &&
+             areImmutableFieldsUnchanged(['orderId', 'phone', 'reason', 'createdAt']);
+    }
+
+    function isValidSettings(data) {
+      let allowed = [
+        'siteName', 'phone', 'whatsapp', 'bkash', 'nagad', 'rocket',
+        'officeAddress', 'hours', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             isOptionalStringInRange(data, 'siteName', 1, 100) &&
+             isOptionalStringInRange(data, 'phone', 0, 30) &&
+             isOptionalStringInRange(data, 'whatsapp', 0, 40) &&
+             isOptionalStringInRange(data, 'bkash', 0, 30) &&
+             isOptionalStringInRange(data, 'nagad', 0, 30) &&
+             isOptionalStringInRange(data, 'rocket', 0, 30) &&
+             isOptionalStringInRange(data, 'officeAddress', 0, 300) &&
+             isOptionalStringInRange(data, 'hours', 0, 150) &&
+             isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidUser(data, userId) {
+      let allowed = [
+        'uid', 'name', 'displayName', 'email', 'phone',
+        'photoURL', 'role', 'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed) &&
+             (!('uid' in data) || data.uid == userId) &&
+             isOptionalStringInRange(data, 'name', 0, 100) &&
+             isOptionalStringInRange(data, 'displayName', 0, 100) &&
+             isOptionalEmail(data, 'email') &&
+             isOptionalStringInRange(data, 'phone', 0, 25) &&
+             isOptionalUrl(data, 'photoURL') &&
+             (!('role' in data) || data.role in ['user', 'customer']) &&
+             isOptionalTimestamp(data, 'createdAt') &&
+             isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    // Admin registry (managed only in Firebase Console or Admin SDK).
+    // Signed-in users may check only their own doc so the UI can show admin tools.
+    match /admins/{adminId} {
+      allow get: if isOwner(adminId);
+      allow list, create, update, delete: if false;
+    }
+
+    // Public service catalog; admin-only writes with full schema validation.
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidService(request.resource.data);
+      allow update: if isAdmin() &&
+                    isValidService(request.resource.data) &&
+                    (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+      allow delete: if isAdmin();
+    }
+
+    // Orders: guest/user creation with strict validation;
+    // single-doc get allowed for the authenticated owner; listing/updating/deleting admin-only.
+    match /orders/{orderId} {
+      allow create: if isValidOrderCreate(request.resource.data);
+      allow get: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow list: if isAdmin();
+      allow update: if isAdmin() && isValidOrderUpdate(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Contact messages: public validated create; admin-only read/update/delete.
+    match /messages/{messageId} {
+      allow create: if isValidMessageCreate(request.resource.data);
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && isValidMessageUpdate(request.resource.data);
+    }
+
+    // Refill requests: public validated create; admin-only read/update/delete.
+    match /refills/{refillId} {
+      allow create: if isValidRefillCreate(request.resource.data);
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && isValidRefillUpdate(request.resource.data);
+    }
+
+    // Non-secret public storefront settings; admin-only writes.
+    match /settings/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidSettings(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // User profiles: strict owner-only read/write; cannot self-escalate role/admin.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                    isValidUser(request.resource.data, userId) &&
+                    (!('role' in request.resource.data) || request.resource.data.role in ['user', 'customer']);
+      allow update: if isOwner(userId) &&
+                    isValidUser(request.resource.data, userId) &&
+                    areImmutableFieldsUnchanged(['uid', 'role', 'createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

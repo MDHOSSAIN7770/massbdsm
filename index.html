@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com;" />
+  <title>WWW.MASSBD.ORG – বাংলাদেশের বিশ্বস্ত সোশ্যাল মিডিয়া মার্কেটিং সার্ভিস</title>
+  <meta name="description" content="ফেসবুক, ইউটিউব, ইনস্টাগ্রাম, টিকটক, লিংকডইন, টুইটার, এসইও ও ওয়েব ডেভেলপমেন্ট সার্ভিস। বিকাশ ও নগদে সহজ অর্ডার, ৩০ দিনের রিফিল গ্যারান্টি ও দ্রুত ডেলিভারি।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261226g" />
+</head>
+<body>
+  <!-- Main Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+
+      <a href="#home" class="brand" id="brandLogo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect width="40" height="40" rx="10" fill="#1456F0"/>
+            <path d="M11 25L17 17L22 22L29 13" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="29" cy="13" r="3" fill="#22C55E"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="headerSiteName">WWW.MASSBD.ORG</strong>
+          <small data-i18n="brandTagline">বিশ্বস্ত ডিজিটাল মার্কেটিং পার্টনার</small>
+        </span>
+      </a>
+
+      <form class="header-search" id="searchForm" role="search">
+        <input
+          type="search"
+          id="searchInput"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="সার্ভিস খুঁজুন (যেমন: ফলোয়ার, সাবস্ক্রাইবার, ভিউ...)"
+          aria-label="সার্ভিস খুঁজুন"
+        />
+        <button type="submit" class="btn btn-primary btn-search">Search</button>
+      </form>
+
+      <div class="header-contacts">
+        <div class="contact-chip">
+          <span class="contact-icon phone-icon" aria-hidden="true">☎</span>
+          <div>
+            <small id="headerHours">সকাল ১০:০০ – রাত ১০:০০</small>
+            <strong id="headerPhone">01758-871568</strong>
+          </div>
+        </div>
+        <a id="headerWhatsappLink" href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+          WhatsApp
+        </a>
+        <button type="button" id="topBarUserBadge" class="top-user-badge hidden" title="Open Dashboard"></button>
+      </div>
+    </div>
+
+    <!-- Scrolling Marquee Ticker Below Top Bar -->
+    <div class="marquee-bar" role="region" aria-label="গুরুত্বপূর্ণ নোটিশ">
+      <div class="marquee-track">
+        <span class="marquee-text" data-i18n="marqueeNotice">বিশেষ নোটিশ: ১০ ডলারের নিচে অর্ডার করলে প্রতি ডলার রেট ১৪০ টাকা এবং ক্যাশ আউট (উইথড্র) চার্জসহ মোট টাকা পরিশোধ করতে হবে।</span>
+        <span class="marquee-sep" aria-hidden="true">•</span>
+        <span class="marquee-text" data-i18n="marqueeNotice" aria-hidden="true">বিশেষ নোটিশ: ১০ ডলারের নিচে অর্ডার করলে প্রতি ডলার রেট ১৪০ টাকা এবং ক্যাশ আউট (উইথড্র) চার্জসহ মোট টাকা পরিশোধ করতে হবে।</span>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Bar -->
+    <nav class="sub-nav" aria-label="প্রধান মেনু">
+      <div class="container sub-nav-inner">
+        <button class="btn btn-primary btn-categories-toggle" id="categoriesToggleBtn" type="button">
+          All Categories
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active" data-i18n="navHome">হোম</a></li>
+          <li class="nav-dropdown" id="serviceDropdownWrap">
+            <button type="button" class="nav-dropdown-btn" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true">
+              Service ▾
+            </button>
+            <ul class="nav-dropdown-menu" id="serviceDropdownMenu">
+              <li><a href="#services" data-i18n="navServices">সার্ভিসসমূহ</a></li>
+              <li><a href="#ai-solutions">AI & Automation</a></li>
+              <li><a href="software.html" target="_blank" rel="noopener">Software</a></li>
+              <li><a href="#price-list" data-i18n="navPriceList">প্রাইস লিস্ট</a></li>
+              <li><a href="#track-order" data-i18n="navTrack">অর্ডার ট্র্যাক</a></li>
+              <li><a href="#faq" data-i18n="navFaq">প্রশ্নোত্তর</a></li>
+              <li><a href="#terms-policy" data-i18n="navTerms">নীতিমালা</a></li>
+            </ul>
+          </li>
+          <li><a href="#reviews" data-i18n="navReviews">ক্লায়েন্ট রিভিউ</a></li>
+          <li><a href="#contact" data-i18n="navContact">যোগাযোগ</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-soft btn-sm lang-toggle-btn" id="langToggleBtn" type="button" title="Switch Language">
+            BN → EN
+          </button>
+          <button class="btn btn-primary btn-sm" id="dashboardNavBtn" type="button">Dashboard</button>
+          <button class="btn btn-outline btn-sm" id="accountBtn" type="button">Account</button>
+          <button class="btn btn-dark btn-sm cart-btn" id="cartBtn" type="button">
+            Cart (<span id="cartCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace Layout with Sticky Category Sidebar -->
+  <div class="page-shell container">
+    <!-- Left Category Sidebar (Desktop Sticky / Mobile Drawer with Slider) -->
+    <aside class="category-sidebar" id="categorySidebar" aria-label="সার্ভিস ক্যাটাগরি">
+      <div class="sidebar-header">
+        <span data-i18n="allCategoriesTitle">সকল ক্যাটাগরি</span>
+        <button class="btn btn-ghost btn-sm sidebar-close" id="sidebarCloseBtn" type="button">Close</button>
+      </div>
+
+      <div class="sidebar-slider-wrap">
+        <div class="sidebar-slider-viewport" id="sidebarViewport">
+          <ul class="sidebar-list" id="sidebarCategories"></ul>
+        </div>
+        <div class="sidebar-slider-controls">
+          <button type="button" class="btn btn-outline btn-sm" id="sidebarPrevBtn">Prev</button>
+          <div class="sidebar-dots" id="sidebarDots"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="sidebarNextBtn">Next</button>
+        </div>
+        <input type="range" id="sidebarRangeSlider" class="sidebar-range" min="0" max="2" step="1" value="0" aria-label="Category slider" />
+        <button type="button" class="btn btn-soft btn-sm btn-block" id="sidebarExpandBtn">Show All</button>
+        <a href="software.html" target="_blank" rel="noopener" class="sidebar-software-btn" id="sidebarSoftwareBtn">
+          <span>💻 Software</span>
+          <span class="software-count-badge">12</span>
+        </a>
+      </div>
+
+      <div class="sidebar-promo">
+        <strong data-i18n="sidebarPromoTitle">কাস্টম প্যাকেজ লাগবে?</strong>
+        <p data-i18n="sidebarPromoDesc">যেকোনো বড় অর্ডার বা এজেন্সি রেটের জন্য সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।</p>
+        <a id="sidebarWhatsappBtn" href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block">
+          WhatsApp
+        </a>
+      </div>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main class="main-content" id="home">
+      <!-- Conversion-Focused Hero Section -->
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">বাংলাদেশের প্রফেশনাল এসএমএম প্ল্যাটফর্ম</span>
+          <h1 data-i18n="heroTitle">আপনার সোশ্যাল মিডিয়া পেইজ ও চ্যানেল দ্রুত ও নিরাপদে গ্রো করুন</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            ফেসবুক, ইউটিউব, ইনস্টাগ্রাম, টিকটক, লিংকডইন ও টুইটার মার্কেটিং থেকে শুরু করে এসইও ও ওয়েব ডেভেলপমেন্ট—সব ডিজিটাল সার্ভিস এক জায়গায়। কোনো পাসওয়ার্ড ছাড়াই অর্ডার করুন বিকাশ, নগদ ও রকেটে।
+          </p>
+          <div class="hero-ctas">
+            <a href="#services" class="btn btn-primary btn-lg">Explore Services</a>
+            <a href="#track-order" class="btn btn-outline btn-lg">Track Order</a>
+            <a href="#price-list" class="btn btn-soft btn-lg">Price List</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>9+</strong>
+              <span data-i18n="stat1">মার্কেটিং ক্যাটাগরি</span>
+            </div>
+            <div class="stat-box">
+              <strong data-i18n="stat2Val">৩০ দিন</strong>
+              <span data-i18n="stat2">রিফিল গ্যারান্টি</span>
+            </div>
+            <div class="stat-box">
+              <strong data-i18n="stat3Val">০–২৪ ঘণ্টা</strong>
+              <span data-i18n="stat3">শুরু হওয়ার সময়</span>
+            </div>
+            <div class="stat-box">
+              <strong data-i18n="stat4Val">১০,০০০+</strong>
+              <span data-i18n="stat4">সফল অর্ডার</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="quick-platform-card">
+            <h3 data-i18n="quickTitle">প্ল্যাটফর্ম বেছে নিন</h3>
+            <p data-i18n="quickDesc">যে প্ল্যাটফর্মে সার্ভিস নিতে চান সরাসরি সেটিতে ক্লিক করুন:</p>
+            <div class="platform-btn-grid">
+              <button type="button" class="btn btn-platform btn-fb" data-cat="facebook">Facebook</button>
+              <button type="button" class="btn btn-platform btn-yt" data-cat="youtube">YouTube</button>
+              <button type="button" class="btn btn-platform btn-ig" data-cat="instagram">Instagram</button>
+              <button type="button" class="btn btn-platform btn-tt" data-cat="tiktok">TikTok</button>
+              <button type="button" class="btn btn-platform btn-li" data-cat="linkedin">LinkedIn</button>
+              <button type="button" class="btn btn-platform btn-tw" data-cat="twitter">Twitter</button>
+            </div>
+            <div class="payment-strip">
+              <span data-i18n="payMethodsLabel">পেমেন্ট মাধ্যম:</span>
+              <div class="payment-badges">
+                <span class="pay-badge bkash" data-i18n="payBkash">বিকাশ</span>
+                <span class="pay-badge nagad" data-i18n="payNagad">নগদ</span>
+                <span class="pay-badge rocket" data-i18n="payRocket">রকেট</span>
+                <span class="pay-badge bank" data-i18n="payBank">ব্যাংক</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step How It Works -->
+      <section class="steps-section" aria-label="অর্ডার করার নিয়ম">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n="step1Title">সার্ভিস ও প্যাকেজ বেছে নিন</h3>
+            <p data-i18n="step1Desc">আপনার প্রয়োজনীয় প্ল্যাটফর্ম ও পরিমাণ নির্বাচন করুন।</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n="step2Title">সঠিক লিংক ও তথ্য দিন</h3>
+            <p data-i18n="step2Desc">কোনো পাসওয়ার্ড নয়—শুধুমাত্র পাবলিক প্রোফাইল বা ভিডিও লিংক দিন।</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <div>
+            <h3 data-i18n="step3Title">পেমেন্ট করে অর্ডার ট্র্যাক করুন</h3>
+            <p data-i18n="step3Desc">বিকাশ/নগদ TrxID দিয়ে সাবমিট করুন এবং লাইভ স্ট্যাটাস দেখুন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact AI & Business Solutions Small Button Cards -->
+      <section class="content-section ai-solutions-section" id="ai-solutions">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="aiSectionTitle">বিশেষ এআই ও বিজনেস সার্ভিসসমূহ</h2>
+            <p data-i18n="aiSectionSub">আপনার ব্যবসা ও কাজের গতি বাড়াতে আধুনিক এআই, অটোমেশন ও রিল সার্ভিস।</p>
+          </div>
+        </div>
+        <div class="ai-small-grid" id="aiSolutionsGrid"></div>
+      </section>
+
+      <!-- Services Catalog Section -->
+      <section class="services-section" id="services">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="servicesTitle">বাংলাদেশের সেরা সোশ্যাল মিডিয়া মার্কেটিং সার্ভিসসমূহ</h2>
+            <p data-i18n="servicesSubtitle">পছন্দের ক্যাটাগরি নির্বাচন করে সাশ্রয়ী দামে অর্ডার করুন।</p>
+          </div>
+          <div class="filter-bar" id="filterBar">
+            <button type="button" class="btn btn-chip active" data-filter="all">All</button>
+            <button type="button" class="btn btn-chip" data-filter="facebook">Facebook</button>
+            <button type="button" class="btn btn-chip" data-filter="youtube">YouTube</button>
+            <button type="button" class="btn btn-chip" data-filter="instagram">Instagram</button>
+            <button type="button" class="btn btn-chip" data-filter="tiktok">TikTok</button>
+            <button type="button" class="btn btn-chip" data-filter="linkedin">LinkedIn</button>
+            <button type="button" class="btn btn-chip" data-filter="other">Other</button>
+          </div>
+        </div>
+
+        <div id="activeFilterNotice" class="filter-notice hidden">
+          <span id="filterNoticeText"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFilterBtn">Reset</button>
+        </div>
+
+        <!-- Grouped Category Grids rendered by JS -->
+        <div id="catalogContainer"></div>
+      </section>
+
+      <!-- Price List Section (Ad Campaigns & Website Packages) -->
+      <section class="content-section" id="price-list">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="priceListTitle">প্রাইস লিস্ট: অ্যাড ক্যাম্পেইন ও ওয়েবসাইট প্যাকেজ</h2>
+            <p data-i18n="priceListSubtitle">আপনার ব্যবসার প্রচার ও অনলাইন শপ তৈরির জন্য আমাদের রেডি প্যাকেজসমূহ।</p>
+          </div>
+        </div>
+        <h3 class="sub-heading" data-i18n="adPkgHeading">ফেসবুক ও ইউটিউব অ্যাড ক্যাম্পেইন প্যাকেজ</h3>
+        <div class="pricing-grid" id="adPricingGrid"></div>
+
+        <h3 class="sub-heading" data-i18n="webPkgHeading">প্রফেশনাল ওয়েবসাইট ডেভেলপমেন্ট প্যাকেজ</h3>
+        <div class="pricing-grid" id="webPricingGrid"></div>
+      </section>
+
+      <!-- Self-Serve Order Tracking & Refill Request -->
+      <section class="content-section track-section" id="track-order">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="trackTitle">লাইভ অর্ডার ট্র্যাকিং ও রিফিল রিকোয়েস্ট</h2>
+            <p data-i18n="trackSubtitle">আপনার অর্ডার আইডি অথবা মোবাইল নম্বর দিয়ে অর্ডারের বর্তমান অবস্থা জানুন।</p>
+          </div>
+        </div>
+        <form class="track-form" id="trackOrderForm">
+          <input
+            type="text"
+            id="trackQueryInput"
+            data-i18n-placeholder="trackPlaceholder"
+            placeholder="অর্ডার আইডি (যেমন: SMM-2026-1001) বা মোবাইল নম্বর লিখুন"
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-lg">Track Order</button>
+        </form>
+        <div id="trackResults" class="track-results"></div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="content-section">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="whyTitle">কেন আমাদের কাছ থেকে সার্ভিস নিবেন?</h2>
+            <p data-i18n="whySubtitle">নিরাপত্তা, দ্রুত ডেলিভারি ও বিশ্বস্ত কাস্টমার সাপোর্টের নিশ্চয়তা।</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feat-icon">🔒</span>
+            <h3 data-i18n="feat1Title">সম্পূর্ণ নিরাপদ পদ্ধতি</h3>
+            <p data-i18n="feat1Desc">আমরা কখনোই আপনার অ্যাকাউন্টের পাসওয়ার্ড বা অ্যাডমিন অ্যাক্সেস চাই না।</p>
+          </div>
+          <div class="feature-card">
+            <span class="feat-icon">♻️</span>
+            <h3 data-i18n="feat2Title">৩০ দিনের রিফিল গ্যারান্টি</h3>
+            <p data-i18n="feat2Desc">রিফিলযোগ্য সার্ভিসে ড্রপ হলে নির্ধারিত সময়ের মধ্যে বিনামূল্যে রিফিল করা হয়।</p>
+          </div>
+          <div class="feature-card">
+            <span class="feat-icon">💳</span>
+            <h3 data-i18n="feat3Title">সহজ লোকাল পেমেন্ট</h3>
+            <p data-i18n="feat3Desc">বিকাশ, নগদ, রকেট ও ব্যাংক ট্রান্সফারের মাধ্যমে সহজেই মূল্য পরিশোধ করুন।</p>
+          </div>
+          <div class="feature-card">
+            <span class="feat-icon">💬</span>
+            <h3 data-i18n="feat4Title">বাংলায় দ্রুত সাপোর্ট</h3>
+            <p data-i18n="feat4Desc">যেকোনো সমস্যায় সকাল ১০টা থেকে রাত ১০টা পর্যন্ত হোয়াটসঅ্যাপে সাপোর্ট পাবেন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section class="content-section" id="reviews">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="reviewsTitle">আমাদের সন্তুষ্ট ক্লায়েন্টদের মতামত</h2>
+            <p data-i18n="reviewsSubtitle">সারাদেশের উদ্যোক্তা, কনটেন্ট ক্রিয়েটর ও ব্যবসায়ীদের বিশ্বাস।</p>
+          </div>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </section>
+
+      <!-- Interactive FAQ -->
+      <section class="content-section" id="faq">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="faqTitle">সাধারণ প্রশ্নোত্তর</h2>
+            <p data-i18n="faqSubtitle">অর্ডার করার আগে প্রয়োজনীয় সব তথ্য এখানে জেনে নিন।</p>
+          </div>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+
+      <!-- Terms & Policy Section (20px Multicolor Text) -->
+      <section class="content-section terms-section" id="terms-policy">
+        <div class="section-header">
+          <div>
+            <h2 class="terms-main-title" data-i18n="termsTitle">শর্তাবলি ও নীতিমালা — WWW.MASSBD.ORG</h2>
+            <p data-i18n="termsSubtitle">আমাদের সেবা ব্যবহার করার আগে অনুগ্রহ করে নিচের শর্তাবলি মনোযোগ দিয়ে পড়ুন।</p>
+          </div>
+        </div>
+        <div id="termsContent" class="terms-content"></div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="content-section contact-section" id="contact">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="contactTitle">যোগাযোগ করুন</h2>
+            <p data-i18n="contactSubtitle">যেকোনো প্রশ্ন, কাস্টম কোটেশন বা সাপোর্টের জন্য আমাদের বার্তা পাঠান।</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info-cards">
+            <div class="info-card">
+              <h3 data-i18n="officeHeading">কাস্টমার কেয়ার অফিস</h3>
+              <p id="contactAddress">মিরপুর ১০, জিন্নাথ ম্যানশন, ৮ম তলা, ঢাকা (Mirpur 10, Jinnath Mansion, 8th Floor, Dhaka)</p>
+              <small data-i18n="visitTime">ভিজিট টাইম: বিকেল ৪:০০ – রাত ৮:০০</small>
+            </div>
+            <div class="info-card">
+              <h3 data-i18n="hotlineHeading">হটলাইন ও হোয়াটসঅ্যাপ</h3>
+              <p id="contactPhone">01758-871568</p>
+              <small id="contactHours">সকাল ১০:০০ – রাত ১০:০০ (প্রতিদিন)</small>
+              <div class="contact-btns">
+                <a id="contactWhatsappBtn" href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+                <a id="contactCallBtn" href="tel:+8801758871568" class="btn btn-outline">Call Now</a>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3 data-i18n="payInfoHeading">পেমেন্ট তথ্য</h3>
+              <p>
+                <strong>bKash:</strong> <span id="contactBkashNumber">01955375501</span><br/>
+                <strong>Nagad:</strong> <span id="contactNagadNumber">01854550184</span><br/>
+                <strong>Bank Transfer:</strong> Call <span id="contactPayNumber">01758871568</span>
+              </p>
+              <small data-i18n="adRateNote">অ্যাড ক্যাম্পেইন রেট: প্রতি ডলার ৳১৪০ (সর্বনিম্ন $১০)।</small>
+            </div>
+          </div>
+
+          <form class="contact-form-card" id="contactForm">
+            <h3 data-i18n="sendMsgTitle">সরাসরি বার্তা পাঠান</h3>
+            <label>
+              <span data-i18n="nameLabel">আপনার নাম *</span>
+              <input type="text" id="contactName" data-i18n-placeholder="namePlaceholder" placeholder="পূর্ণ নাম লিখুন" required />
+            </label>
+            <label>
+              <span data-i18n="phoneLabel">মোবাইল নম্বর *</span>
+              <input type="tel" id="contactPhoneInput" placeholder="01XXXXXXXXX" required />
+            </label>
+            <label>
+              <span data-i18n="msgLabel">আপনার বার্তা *</span>
+              <textarea id="contactMessage" rows="4" data-i18n-placeholder="msgPlaceholder" placeholder="কোন সার্ভিস সম্পর্কে জানতে চান লিখুন..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 id="footerSiteName">WWW.MASSBD.ORG</h3>
+        <p data-i18n="footerBio">
+          বাংলাদেশের উদ্যোক্তা, কনটেন্ট ক্রিয়েটর ও ব্র্যান্ডগুলোর জন্য আধুনিক, দ্রুত ও নিরাপদ সোশ্যাল মিডিয়া মার্কেটিং সমাধান।
+        </p>
+        <p class="footer-meta" data-i18n="footerMeta">অফিস: Mirpur 10, Jinnath Mansion, 8th Floor, Dhaka</p>
+      </div>
+      <div>
+        <h4 data-i18n="footerLinksTitle">গুরুত্বপূর্ণ লিংক</h4>
+        <ul>
+          <li><a href="#services" data-i18n="navServices">সার্ভিসসমূহ</a></li>
+          <li><a href="software.html" target="_blank" rel="noopener">Software</a></li>
+          <li><a href="#price-list" data-i18n="navPriceList">প্রাইস লিস্ট</a></li>
+          <li><a href="#track-order" data-i18n="navTrack">অর্ডার ট্র্যাকিং</a></li>
+          <li><a href="#reviews" data-i18n="navReviews">ক্লায়েন্ট রিভিউ</a></li>
+          <li><a href="#faq" data-i18n="navFaq">প্রশ্নোত্তর</a></li>
+          <li><a href="#terms-policy" data-i18n="navTerms">শর্তাবলি ও নীতিমালা</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerCatsTitle">জনপ্রিয় ক্যাটাগরি</h4>
+        <ul>
+          <li><a href="#cat-facebook">Facebook Marketing</a></li>
+          <li><a href="#cat-youtube">YouTube Marketing</a></li>
+          <li><a href="#cat-instagram">Instagram Marketing</a></li>
+          <li><a href="#cat-tiktok">TikTok Marketing</a></li>
+          <li><a href="#cat-linkedin">LinkedIn Marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerSystemTitle">সিস্টেম ও সাপোর্ট</h4>
+        <p data-i18n="footerSystemDesc">সব ডাটা ফ্রি ফায়ারবেস ও লোকাল স্টোরেজে নিরাপদভাবে সংরক্ষণের জন্য প্রস্তুত।</p>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-outline-light btn-sm" id="openAdminBtn">Admin Panel</button>
+          <a id="footerWhatsappBtn" href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 <span id="copyrightName">WWW.MASSBD.ORG</span> — <span data-i18n="copyrightText">সর্বস্বত্ব সংরক্ষিত।</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWhatsapp" href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="floating-wa" aria-label="WhatsApp Support">
+    WhatsApp
+  </a>
+
+  <!-- Backdrop -->
+  <div class="backdrop hidden" id="backdrop"></div>
+
+  <!-- Service Options Modal -->
+  <div class="modal hidden" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h3 id="modalTitle">সার্ভিস বিস্তারিত</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close="serviceModal">Close</button>
+    </div>
+    <div class="modal-body" id="serviceModalBody"></div>
+  </div>
+
+  <!-- Cart Slide-Out Drawer -->
+  <aside class="drawer hidden" id="cartDrawer" role="dialog" aria-modal="true" aria-label="শপিং কার্ট">
+    <div class="drawer-header">
+      <h3>আপনার কার্ট</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close="cartDrawer">Close</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer" id="cartFooter"></div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal modal-lg hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-label="অর্ডার সম্পন্ন করুন">
+    <div class="modal-header">
+      <h3>অর্ডার সম্পন্ন করুন (চেকআউট)</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close="checkoutModal">Close</button>
+    </div>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+
+  <!-- Account Drawer (Login / Sign Up) -->
+  <aside class="drawer hidden" id="accountDrawer" role="dialog" aria-modal="true" aria-label="ইউজার অ্যাকাউন্ট">
+    <div class="drawer-header">
+      <h3>আমার অ্যাকাউন্ট</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close="accountDrawer">Close</button>
+    </div>
+    <div class="drawer-body" id="accountBody"></div>
+  </aside>
+
+  <!-- Unified User Dashboard Modal (Same layout for every logged-in user) -->
+  <div class="modal modal-xl hidden" id="userDashModal" role="dialog" aria-modal="true" aria-label="ইউজার ড্যাশবোর্ড">
+    <div class="modal-header">
+      <h3 id="userDashTitle">ইউজার ড্যাশবোর্ড</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close="userDashModal">Close</button>
+    </div>
+    <div class="modal-body" id="userDashBody"></div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal modal-xl hidden" id="adminModal" role="dialog" aria-modal="true" aria-label="অ্যাডমিন প্যানেল">
+    <div class="modal-header">
+      <h3>অ্যাডমিন ড্যাশবোর্ড</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close="adminModal">Close</button>
+    </div>
+    <div class="modal-body" id="adminBody"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Firebase SDK (Free Spark Plan Compatible - Optional Cloud Sync) -->
+  <script src="js/firebase-config.js?v=20261226g"></script>
+  <script type="module" src="js/firebase-bridge.js?v=20261226g"></script>
+  <script src="js/data.js?v=20261226g"></script>
+  <script src="js/app.js?v=20261226g"></script>
+</body>
+</html>

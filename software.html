@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <title>Software Solutions — WWW.MASSBD.ORG</title>
+  <meta name="description" content="স্কুল ম্যানেজমেন্ট, ই-কমার্স, পস, ফার্মেসি, হাসপাতাল, একাউন্টিং, সিআরএম ও কাস্টম সফটওয়্যার সমাধান — WWW.MASSBD.ORG।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261226g" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect width="40" height="40" rx="10" fill="#1456F0"/>
+            <path d="M11 25L17 17L22 22L29 13" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="29" cy="13" r="3" fill="#22C55E"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>WWW.MASSBD.ORG</strong>
+          <small id="swTagline">বিশ্বস্ত সফটওয়্যার ও ডিজিটাল পার্টনার</small>
+        </span>
+      </a>
+
+      <div class="header-search">
+        <input type="search" id="swSearch" placeholder="সফটওয়্যার খুঁজুন (যেমন: POS, School, CRM...)" aria-label="Search software" />
+        <button type="button" class="btn btn-primary btn-search" id="swSearchBtn">Search</button>
+      </div>
+
+      <div class="header-contacts">
+        <button type="button" class="btn btn-soft btn-sm lang-toggle-btn" id="swLangBtn">BN → EN</button>
+        <a href="index.html" class="btn btn-outline btn-sm">Back Home</a>
+        <a href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:20px;padding-bottom:90px;">
+    <section class="hero-card" style="grid-template-columns:1fr;margin-bottom:20px;padding:20px 24px;">
+      <div>
+        <span class="hero-eyebrow" id="swEyebrow">সফটওয়্যার ডিরেক্টরি — WWW.MASSBD.ORG</span>
+        <h1 id="swHeroTitle" style="font-size:1.65rem;margin-bottom:8px;">আপনার ব্যবসার জন্য সকল ধরনের প্রফেশনাল সফটওয়্যার</h1>
+        <p class="hero-desc" id="swHeroDesc" style="margin-bottom:14px;">
+          স্কুল, দোকান, ই-কমার্স, হাসপাতাল, অফিস কিংবা কাস্টম অ্যাপ—যেকোনো সফটওয়্যারের ডেমো ও বিস্তারিত জানতে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।
+        </p>
+        <div class="hero-ctas" style="margin-bottom:0;">
+          <a href="https://wa.me/8801758871568?text=Hello%20WWW.MASSBD.ORG%2C%20I%20want%20to%20know%20about%20your%20software%20solutions." target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp +8801758871568</a>
+          <a href="index.html" class="btn btn-outline">Back to SMM Site</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-grid" id="softwareGrid" style="grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));gap:18px;"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 WWW.MASSBD.ORG • Mirpur 10, Jinnath Mansion, 8th Floor, Dhaka • WhatsApp: +8801758871568</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801758871568" target="_blank" rel="noopener" class="floating-wa">WhatsApp</a>
+
+  <script>
+    const WA_NUM = '8801758871568';
+    const SOFTWARES = [
+      { icon: '🏫', bn: 'স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যার', en: 'School & College Management Software', descBn: 'ভর্তি, হাজিরা, রেজাল্ট, ফি কালেকশন, আইডি কার্ড ও অভিভাবক এসএমএস সিস্টেম।', descEn: 'Admission, attendance, exam results, fee collection, ID cards & SMS alerts.' },
+      { icon: '🛒', bn: 'ই-কমার্স ও অনলাইন শপ সফটওয়্যার', en: 'E-Commerce & Online Shop Software', descBn: 'প্রোডাক্ট ম্যানেজমেন্ট, কার্ট, বিকাশ/নগদ চেকআউট ও অর্ডার ট্র্যাকিং সহ সম্পূর্ণ শপ।', descEn: 'Full online store with product management, cart, bKash/Nagad checkout & tracking.' },
+      { icon: '🧾', bn: 'পস (POS) ও শপ বিলিং সফটওয়্যার', en: 'POS & Retail Billing Software', descBn: 'বারকোড স্ক্যানিং, দ্রুত ইনভয়েস, স্টক অ্যালার্ট ও দৈনিক লাভ-ক্ষতি হিসাব।', descEn: 'Barcode scanning, fast invoicing, stock alerts & daily profit/loss reports.' },
+      { icon: '💊', bn: 'ফার্মেসি ও মেডিকেল ম্যানেজমেন্ট', en: 'Pharmacy Management Software', descBn: 'ওষুধের ব্যাচ, মেয়াদোত্তীর্ণ অ্যালার্ট, ক্রয়-বিক্রয় ও সাপ্লায়ার হিসাব।', descEn: 'Medicine batches, expiry alerts, purchase/sales tracking & supplier ledger.' },
+      { icon: '🏥', bn: 'হাসপাতাল ও ডায়াগনস্টিক সফটওয়্যার', en: 'Hospital & Diagnostic Software', descBn: 'রোগীর নিবন্ধন, ডাক্তার সিরিয়াল, ল্যাব রিপোর্ট ও বিলিং ম্যানেজমেন্ট।', descEn: 'Patient registration, doctor appointments, lab reports & automated billing.' },
+      { icon: '📊', bn: 'একাউন্টিং ও ইনভেন্টরি সফটওয়্যার', en: 'Accounting & Inventory Software', descBn: 'আয়-ব্যয়, লেজার, ভ্যাট, স্টক ট্রান্সফার ও পূর্ণাঙ্গ আর্থিক রিপোর্ট।', descEn: 'Income/expense ledger, VAT, stock transfer & complete financial reporting.' },
+      { icon: '👥', bn: 'এইচআর (HR) ও পে-রোল ম্যানেজমেন্ট', en: 'HR & Payroll Management Software', descBn: 'কর্মচারী তথ্য, ছুটি, বায়োমেট্রিক হাজিরা ও স্বয়ংক্রিয় বেতন শিট।', descEn: 'Employee profiles, leave management, attendance & automated payroll slips.' },
+      { icon: '🤝', bn: 'সিআরএম (CRM) ও কাস্টমার ম্যানেজমেন্ট', en: 'CRM & Lead Management Software', descBn: 'কাস্টমার ফলো-আপ, সেলস পাইপলাইন, ইনবক্স ও টিম পারফরম্যান্স ট্র্যাকিং।', descEn: 'Lead tracking, follow-ups, sales pipeline & team performance analytics.' },
+      { icon: '🍽️', bn: 'হোটেল ও রেস্টুরেন্ট ম্যানেজমেন্ট', en: 'Hotel & Restaurant Management Software', descBn: 'টেবিল অর্ডার, কিচেন ডিসপ্লে, রুম বুকিং ও বিলিং সিস্টেম।', descEn: 'Table orders, kitchen display, room booking & integrated billing.' },
+      { icon: '🏢', bn: 'রিয়েল এস্টেট ও প্রপার্টি সফটওয়্যার', en: 'Real Estate & Property Software', descBn: 'প্রজেক্ট, ফ্ল্যাট বুকিং, কিস্তি কালেকশন ও ক্লায়েন্ট ম্যানেজমেন্ট।', descEn: 'Projects, flat booking, installment tracking & client management.' },
+      { icon: '🚚', bn: 'কুরিয়ার ও ডেলিভারি ম্যানেজমেন্ট', en: 'Courier & Delivery Software', descBn: 'পার্সেল বুকিং, রাইডার ট্র্যাকিং, ক্যাশ-অন-ডেলিভারি হিসাব ও API।', descEn: 'Parcel booking, rider tracking, COD reconciliation & tracking API.' },
+      { icon: '⚙️', bn: 'কাস্টম ওয়েব ও মোবাইল অ্যাপ', en: 'Custom Web & Mobile App Development', descBn: 'আপনার ব্যবসার প্রয়োজন অনুযায়ী সম্পূর্ণ কাস্টম সফটওয়্যার ও অ্যান্ড্রয়েড/আইওএস অ্যাপ।', descEn: 'Tailor-made web platforms, SaaS dashboards & Android/iOS mobile apps.' }
+    ];
+
+    let lang = localStorage.getItem('smm_lang_v1') || 'bn';
+    try { lang = JSON.parse(lang); } catch {}
+    if (lang !== 'en' && lang !== 'bn') lang = 'bn';
+
+    const $ = (s) => document.querySelector(s);
+
+    function render() {
+      const q = ($('#swSearch').value || '').trim().toLowerCase();
+      const isEn = lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'bn';
+      $('#swLangBtn').textContent = isEn ? 'EN → BN' : 'BN → EN';
+      $('#swTagline').textContent = isEn ? 'Trusted Software & Digital Partner' : 'বিশ্বস্ত সফটওয়্যার ও ডিজিটাল পার্টনার';
+      $('#swEyebrow').textContent = isEn ? 'Software Directory — WWW.MASSBD.ORG' : 'সফটওয়্যার ডিরেক্টরি — WWW.MASSBD.ORG';
+      $('#swHeroTitle').textContent = isEn ? 'All Types of Professional Software for Your Business' : 'আপনার ব্যবসার জন্য সকল ধরনের প্রফেশনাল সফটওয়্যার';
+      $('#swHeroDesc').textContent = isEn
+        ? 'School, retail shop, e-commerce, hospital, office, or custom apps — contact us directly on WhatsApp for a live demo and quote.'
+        : 'স্কুল, দোকান, ই-কমার্স, হাসপাতাল, অফিস কিংবা কাস্টম অ্যাপ—যেকোনো সফটওয়্যারের ডেমো ও বিস্তারিত জানতে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।';
+      $('#swSearch').placeholder = isEn ? 'Search software (e.g. POS, School, CRM...)' : 'সফটওয়্যার খুঁজুন (যেমন: POS, School, CRM...)';
+
+      const list = SOFTWARES.filter((sw) => {
+        if (!q) return true;
+        return (sw.bn + ' ' + sw.en + ' ' + sw.descBn + ' ' + sw.descEn).toLowerCase().includes(q);
+      });
+
+      $('#softwareGrid').innerHTML = list.map((sw) => {
+        const title = isEn ? sw.en : sw.bn;
+        const desc = isEn ? sw.descEn : sw.descBn;
+        const msg = encodeURIComponent(`আসসালামু আলাইকুম, আমি এই সফটওয়্যার সম্পর্কে জানতে চাই: ${sw.en} (${sw.bn})`);
+        return `
+          <article class="service-card" style="padding:20px;">
+            <div style="font-size:44px;margin-bottom:8px;">${sw.icon}</div>
+            <h3 style="font-size:21px;margin-bottom:8px;color:var(--primary);">${title}</h3>
+            <p style="font-size:19px;flex:1;margin-bottom:14px;">${desc}</p>
+            <a href="https://wa.me/${WA_NUM}?text=${msg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block">
+              WhatsApp +8801758871568
+            </a>
+          </article>
+        `;
+      }).join('');
+    }
+
+    $('#swLangBtn').addEventListener('click', () => {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      localStorage.setItem('smm_lang_v1', JSON.stringify(lang));
+      render();
+    });
+    $('#swSearch').addEventListener('input', render);
+    $('#swSearchBtn').addEventListener('click', render);
+
+    render();
+
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('copy', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target?.tagName)) return;
+      e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      const k = String(e.key || '').toLowerCase();
+      if (k === 'f12' || (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(k)) || (e.ctrlKey && ['u', 's', 'p'].includes(k))) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
